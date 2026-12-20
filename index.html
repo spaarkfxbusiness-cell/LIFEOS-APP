@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100d1c">
+  <meta name="description" content="LIFEOS by VELTRI — your life, organized.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>LIFEOS — Your life, organized</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d0a17;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.12);--muted:#aaa2bd;--text:#f7f3ff;--violet:#a879ff;--pink:#dc9bff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -10%,#42236b 0,transparent 42%),radial-gradient(ellipse at -10% 35%,#251a49 0,transparent 42%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(100px + env(safe-area-inset-bottom))}
+    button,input{font:inherit}button{cursor:pointer;color:inherit}.wrap{max-width:720px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 26px}.brand{font-weight:800;letter-spacing:.17em;font-size:18px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;margin-top:5px}.avatar{width:40px;height:40px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#bd91ff66,#fff1);display:grid;place-items:center}
+    .hello{font-size:13px;color:var(--muted);margin:8px 0 5px}.heading{font-size:32px;letter-spacing:-1.2px;margin:0 0 20px;font-weight:750}.glass{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border:1px solid var(--line);box-shadow:0 18px 50px #0005,inset 0 1px 0 #ffffff18;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:25px}
+    .hero{padding:20px;margin-bottom:14px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#a36bff35;filter:blur(35px);right:-65px;top:-75px;pointer-events:none}.hero-label{font-size:11px;color:#d5c3f4;letter-spacing:.13em;text-transform:uppercase}.hero h2{font-size:23px;margin:9px 0 6px;letter-spacing:-.6px}.hero p{margin:0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.stat{padding:17px}.stat .ico{font-size:18px}.num{font-size:27px;font-weight:750;margin:9px 0 2px}.sub{font-size:12px;color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.section-head h3{font-size:16px;margin:0}.link{background:none;border:0;color:#c7a7ff;font-size:12px}.item{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:9px}.dot{width:10px;height:10px;border-radius:50%;background:#c09aff;box-shadow:0 0 14px #b78aff}.item-main{flex:1;min-width:0}.item-title{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis}.item-meta{font-size:11px;color:var(--muted);margin-top:4px}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.fab{position:fixed;right:22px;bottom:calc(88px + env(safe-area-inset-bottom));width:58px;height:58px;border:0;border-radius:21px;background:linear-gradient(145deg,#c29aff,#8052d8);box-shadow:0 10px 30px #8c5be866;font-size:28px}
+    nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:696px;margin:auto;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(26,20,40,.82);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);z-index:5}nav button{border:0;background:none;border-radius:15px;padding:9px 3px;color:#a9a0b9;font-size:10px}nav button span{display:block;font-size:18px;margin-bottom:4px}nav button.active{background:#9c70e52c;color:#eadcff}
+    .view{display:none;animation:rise .25s ease}.view.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+    .form-card{padding:18px;margin-top:12px}.field{display:block;margin:13px 0}.field span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#ffffff0b;color:var(--text);outline:none}.primary{border:0;border-radius:14px;padding:13px 17px;background:linear-gradient(120deg,#b88bff,#8055d8);font-weight:700;color:#170d27}.secondary{border:1px solid var(--line);background:#ffffff0a;border-radius:13px;padding:10px 13px;font-size:12px}.row{display:flex;gap:8px;flex-wrap:wrap}.danger{color:#ffb6c6}.hint{color:var(--muted);font-size:11px;line-height:1.5;margin-top:12px}.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);padding:12px 17px;border-radius:14px;background:#302342;border:1px solid var(--line);font-size:12px;z-index:10;display:none}
+    @media(min-width:600px){body{padding-top:25px}.heading{font-size:38px}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">LIFEOS<small>BY VELTRI · YOUR LIFE, ORGANIZED</small></div><div class="avatar">✦</div></header>
+  <main>
+    <section id="home" class="view active">
+      <p class="hello" id="greeting">YOUR PERSONAL SPACE</p><h1 class="heading">Make room for life.</h1>
+      <div class="glass hero"><div class="hero-label">Today at a glance</div><h2 id="todayText">A little more organized.</h2><p>Your plans, reminders and important dates — in one calm space.</p></div>
+      <div class="stats">
+        <div class="glass stat"><div class="ico">◷</div><div class="num" id="taskCount">0</div><div class="sub">Active reminders</div></div>
+        <div class="glass stat"><div class="ico">✓</div><div class="num" id="doneCount">0</div><div class="sub">Completed</div></div>
+      </div>
+      <div class="section-head"><h3>Coming up</h3><button class="link" onclick="showView('reminders')">See all →</button></div>
+      <div id="upcoming"></div>
+    </section>
+    <section id="reminders" class="view">
+      <p class="hello">STAY A STEP AHEAD</p><h1 class="heading">Reminders</h1>
+      <div class="row"><button class="primary" onclick="openForm()">＋ New reminder</button><button class="secondary" onclick="requestNotifications()">Enable notifications</button></div>
+      <div id="allReminders" style="margin-top:18px"></div>
+      <p class="hint">This first version stores reminders on this device. Browser notifications are best-effort; reminders are not guaranteed while the app is closed. Reliable background alerts will be added in a later notification upgrade.</p>
+    </section>
+    <section id="add" class="view">
+      <p class="hello">CAPTURE IT BEFORE YOU FORGET</p><h1 class="heading">New reminder</h1>
+      <form class="glass form-card" id="reminderForm">
+        <label class="field"><span>What do you need to remember?</span><input id="title" maxlength="90" placeholder="e.g. Subscription renewal" required></label>
+        <label class="field"><span>Date</span><input id="date" type="date" required></label>
+        <label class="field"><span>Time</span><input id="time" type="time" value="09:00" required></label>
+        <div class="row"><button class="primary" type="submit">Save reminder</button><button class="secondary" type="button" onclick="showView('reminders')">Cancel</button></div>
+      </form>
+    </section>
+    <section id="settings" class="view">
+      <p class="hello">YOUR SPACE, YOUR RULES</p><h1 class="heading">Settings</h1>
+      <div class="glass form-card">
+        <h3 style="margin-top:0">Your data</h3><p class="hint">Your reminders are saved in this browser on this device. Clearing browser data or uninstalling/resetting the browser may erase them.</p>
+        <div class="row" style="margin-top:15px"><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden></div>
+        <div class="section-head"><h3>Notifications</h3></div><p class="hint" id="permissionText">Notification permission has not been requested.</p><button class="secondary" onclick="requestNotifications()">Request permission</button>
+      </div>
+      <p class="hint">LIFEOS is an early prototype by VELTRI. Keep sensitive information out of reminders.</p>
+    </section>
+  </main>
+</div>
+<button class="fab" aria-label="Add reminder" onclick="showView('add')">＋</button>
+<nav>
+  <button class="active" data-view="home" onclick="showView('home')"><span>⌂</span>Home</button>
+  <button data-view="reminders" onclick="showView('reminders')"><span>◷</span>Reminders</button>
+  <button data-view="add" onclick="showView('add')"><span>＋</span>Add</button>
+  <button data-view="settings" onclick="showView('settings')"><span>⚙</span>Settings</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='lifeos.reminders.v1';
+let reminders=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(reminders));render()}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='add')setDefaults();render();window.scrollTo({top:0,behavior:'smooth'})}
+function setDefaults(){const d=new Date();document.getElementById('date').value=d.toISOString().slice(0,10)}
+function openForm(){showView('add')}
+document.getElementById('reminderForm').addEventListener('submit',e=>{e.preventDefault();const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:document.getElementById('title').value.trim(),date:document.getElementById('date').value,time:document.getElementById('time').value,done:false,created:Date.now()};if(!item.title)return;reminders.push(item);save();e.target.reset();toast('Reminder saved on this device');showView('reminders')});
+function fmt(r){const d=new Date(r.date+'T'+(r.time||'09:00'));return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' · '+(r.time||'09:00')}
+function card(r){return `<div class="glass item"><div class="dot" style="${r.done?'background:#70d6ad;box-shadow:none':''}"></div><div class="item-main"><div class="item-title" style="${r.done?'text-decoration:line-through;opacity:.6':''}">${escapeHtml(r.title)}</div><div class="item-meta">${fmt(r)}</div></div><button class="secondary" onclick="toggleDone('${r.id}')">${r.done?'Undo':'Done'}</button><button class="secondary danger" onclick="removeItem('${r.id}')">×</button></div>`}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleDone(id){const r=reminders.find(x=>x.id===id);if(r){r.done=!r.done;save()}}
+function removeItem(id){reminders=reminders.filter(x=>x.id!==id);save()}
+function render(){const active=reminders.filter(r=>!r.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));document.getElementById('taskCount').textContent=active.length;document.getElementById('doneCount').textContent=reminders.filter(r=>r.done).length;document.getElementById('todayText').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});document.getElementById('upcoming').innerHTML=active.slice(0,3).map(card).join('')||'<div class="glass empty">Nothing scheduled yet. Add your first reminder.</div>';document.getElementById('allReminders').innerHTML=reminders.length?reminders.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(card).join(''):'<div class="glass empty">Your reminder space is clear. Add something you want to remember.</div>';const p=('Notification' in window)?Notification.permission:'not supported';document.getElementById('permissionText').textContent='Notification permission: '+p}
+async function requestNotifications(){if(!('Notification' in window)){toast('Notifications are not supported in this browser');return}if(!window.isSecureContext){toast('Install from an HTTPS website to enable notifications');return}const p=await Notification.requestPermission();render();toast(p==='granted'?'Notifications permission enabled':'Permission not granted')}
+function exportData(){const blob=new Blob([JSON.stringify(reminders,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lifeos-backup.json';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x))throw Error();reminders=x;save();toast('Backup imported')}catch{toast('Could not read that backup')}e.target.value=''});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+setDefaults();render();
+</script>
+</body></html>
